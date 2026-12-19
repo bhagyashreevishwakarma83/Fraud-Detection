@@ -220,7 +220,7 @@ div.stButton > button:hover {
     50% { opacity: 1; }
 }
 
-/* ===== SECTION LABEL COLORS!! ===== */
+/* ===== SECTION LABEL COLORS! ===== */
 .stSelectbox label {
     border-left: 3px solid #00f5ff !important;
     padding-left: 8px !important;
@@ -259,7 +259,7 @@ div.stButton > button:hover {
     text-transform: uppercase !important;
 }
 
-/* ===== RESULT COLORS!! ===== */
+/* ===== RESULT COLORS! ===== */
 div[data-testid="stSuccess"] {
     border-left: 3px solid #00f5ff !important;
     background: rgba(0,245,255,0.05) !important;
@@ -293,11 +293,12 @@ div[data-testid="stMetricValue"] {
 """, unsafe_allow_html=True)
 
 # ---------- UI ----------
-st.title("🏦 Credit Card Fraud Detection")
-st.markdown("Please enter the transaction details and use the predict button!!")
+st.title("🏦 Transaction Fraud Detection")
+st.caption("Demo built on simulated transaction data. The risk score is a model output, not a verified probability. For learning purposes only.")
+st.markdown("Please enter the transaction details and use the predict button!")
 st.divider()
 
-transaction_type = st.selectbox("Transaction Type", ["PAYMENT", "TRANSFER", "CASH_OUT", "DEPOSIT"])
+transaction_type = st.selectbox("Transaction Type", ["PAYMENT", "TRANSFER", "CASH_OUT", "CASH_IN", "DEBIT"])
 amount = st.number_input("Amount", min_value=0.0, value=1000.0)
 oldbalanceOrg = st.number_input("Old Balance (Sender)", min_value=0.0, value=10000.0)
 newbalanceOrig = st.number_input("New Balance (Sender)", min_value=0.0, value=9000.0)
@@ -315,7 +316,7 @@ if st.button("🔍 Predict"):
         <div class="card">
             <div class="scan"></div>
             <div class="card-chip"></div>
-            <div class="card-label">Scanning Front...</div>
+            <div class="card-label">Analysing transaction...</div>
             <div class="card-text">•••• •••• •••• 1234</div>
             <div class="loader"></div>
         </div>
@@ -334,8 +335,8 @@ if st.button("🔍 Predict"):
     <div class="overlay">
         <div class="card flip">
             <div class="scan"></div>
-            <div class="card-label">Scanning CVV...</div>
-            <div class="card-text">CVV •••</div>
+            <div class="card-label">Scoring risk...</div>
+            <div class="card-text">RISK •••</div>
             <div class="loader"></div>
         </div>
         <div class="scan-title">Analyzing patterns</div>
@@ -382,37 +383,37 @@ if st.button("🔍 Predict"):
     st.divider()
 
     if prediction == 1:
-        st.error("🚨 FRAUD ALERT!! This transaction is suspicious!!")
-        st.subheader("📋 Why is this suspicious??")
+        st.error("🚨 FRAUD ALERT! This transaction is suspicious!")
+        st.subheader("📋 Rule-based indicators")
         reasons = []
 
         if newbalanceOrig == 0 and oldbalanceOrg > 0:
-            reasons.append("⚠️ Sender's entire balance was drained!!")
+            reasons.append("⚠️ Sender's entire balance was drained!")
         if transaction_type in ["TRANSFER", "CASH_OUT"]:
-            reasons.append("⚠️ High risk transaction type!!")
+            reasons.append("⚠️ High risk transaction type!")
         if amount >= oldbalanceOrg:
-            reasons.append("⚠️ Amount equals or exceeds sender's balance!!")
+            reasons.append("⚠️ Amount equals or exceeds sender's balance!")
         if newbalanceDest == 0 and transaction_type in ["TRANSFER", "CASH_OUT"]:
-            reasons.append("⚠️ Receiver's balance shows zero after transaction!!")
+            reasons.append("⚠️ Receiver's balance shows zero after transaction!")
 
         if reasons:
             for reason in reasons:
                 st.warning(reason)
         else:
-            st.warning("⚠️ Suspicious pattern detected by ML model!!")
+            st.warning("⚠️ Suspicious pattern detected by ML model!")
 
     else:
-        st.success("✅ Transaction appears SAFE!!")
+        st.success("✅ Transaction appears SAFE!")
         st.balloons()
-        st.subheader("📋 Why is this safe??")
+        st.subheader("📋 Rule-based indicators")
         safe_reasons = []
 
-        if transaction_type in ["PAYMENT", "DEPOSIT"]:
-            safe_reasons.append("✅ Low risk transaction type!!")
+        if transaction_type in ["PAYMENT", "CASH_IN", "DEBIT"]:
+            safe_reasons.append("✅ Low risk transaction type!")
         if newbalanceOrig > 0:
-            safe_reasons.append("✅ Sender still has remaining balance!!")
+            safe_reasons.append("✅ Sender still has remaining balance!")
         if newbalanceDest > 0:
-            safe_reasons.append("✅ Receiver's balance increased properly!!")
+            safe_reasons.append("✅ Receiver's balance increased properly!")
 
         if safe_reasons:
             for reason in safe_reasons:
