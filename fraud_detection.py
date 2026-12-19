@@ -418,3 +418,6 @@ if st.button("🔍 Predict"):
         if safe_reasons:
             for reason in safe_reasons:
                 st.success(reason)
+                
+        else:
+            st.info("No rule-based indicators apply. The model score is below the fraud threshold.")
