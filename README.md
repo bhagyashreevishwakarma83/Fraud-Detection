@@ -12,8 +12,8 @@ This was my BCA final-year major project, now maintained as part of my MSc Data 
 Banks process millions of transactions daily, making manual fraud detection impossible. This project solves that problem by building an intelligent system that can automatically detect suspicious transactions in real time.
 
 The model is trained on **63 lakh+ transactions** and achieves:
-* **94.58% accuracy**
-* **95% fraud detection (recall)**
+* **95% accuracy**
+* **94% fraud detection (recall)**
 
 A live web application built with Streamlit allows users to test transactions instantly.
 
