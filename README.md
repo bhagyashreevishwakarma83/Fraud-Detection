@@ -7,7 +7,7 @@
 <img width="1908" height="899" alt="Screenshot 2026-03-24 142432" src="https://github.com/user-attachments/assets/a263270c-e5be-4012-b034-88c25d6095bc" />
 <img width="1908" height="897" alt="Screenshot 2026-03-24 142731" src="https://github.com/user-attachments/assets/7b9e31c5-9c45-492b-91b7-5468048913ac" />
 
-This was my BCA final-year major project, now maintained as part of my MSc Data Science portfolio.This is my final year major project where I built a **Credit Card Fraud Detection system using Machine Learning**.
+This was my BCA final-year major project, now maintained as part of my MSc Data Science portfolio. I built a **Credit Card Fraud Detection system using Machine Learning**.
 
 Banks process millions of transactions daily, making manual fraud detection impossible. This project solves that problem by building an intelligent system that can automatically detect suspicious transactions in real time.
 
@@ -72,12 +72,12 @@ A live web application built with Streamlit allows users to test transactions in
 
 | Metric       | Result |
 | ------------ | ------ |
-| Accuracy     | 94.58% |
-| Fraud Recall | 95%    |
+| Accuracy     | 95% |
+| Fraud Recall | 94%    |
 | Precision    | 2%     |
 
 📌 **Important:**
-Because fraud is only 0.129% of all transactions, accuracy alone is misleading - a model that predicts "not fraud" for everything would still score above 99%. I therefore prioritised fraud recall (95%) so that very few real fraud cases are missed, accepting lower precision (2%), which means more false alerts for the bank to review. This trade-off is deliberate: a missed fraud case costs money, while a false alert costs a quick check. Next steps: threshold tuning and PR-AUC evaluation to reduce false alerts without losing recall
+Because fraud is only 0.129% of all transactions, accuracy alone is misleading - a model that predicts "not fraud" for everything would still score above 99%. I therefore prioritised fraud recall (94%) so that very few real fraud cases are missed, accepting lower precision (2%), which means more false alerts for the bank to review. This trade-off is deliberate: a missed fraud case costs money, while a false alert costs a quick check. Next steps: threshold tuning and PR-AUC evaluation to reduce false alerts without losing recall
 
 
 ## ⚙️ How It Works
